@@ -5,237 +5,428 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="M. IshigakiのECデザイン・商品撮影ポートフォリオ">
   <title>M. ISHIGAKI | EC Design Portfolio</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-      margin-top: 28px;
-    }
-    .gallery-grid .media-card {
-      display: block;
-      width: 100%;
-      min-width: 0;
-      padding: 0;
-      overflow: hidden;
-      text-align: left;
-      cursor: pointer;
-    }
-    .gallery-grid .media-card img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 6 / 5;
-      height: auto;
-      object-fit: cover;
-    }
-    @media (max-width: 900px) {
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 520px) {
-      .gallery-grid { gap: 12px; }
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+    :root {
+      --ink: #252b27;
+      --muted: #737b73;
+      --paper: #f7f7f2;
+      --white: #fff;
+      --line: #e5e8df;
+      --green: #526b5c;
+      --green-dark: #30483b;
+      --sage: #e8eee6;
+      --sand: #eee9df;
+      --accent: #c58d70;
+      --shadow: 0 18px 50px rgba(38, 51, 42, .08);
+      --radius: 22px;
     }
 
-    /* 商品ページ制作：サムネイル画像ボタン（正方形） */
-    .product-open { cursor: pointer; font: inherit; color: inherit; }
-    button.work-visual {
-      position: relative;
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      padding: 0;
-      border: 0;
-      overflow: hidden;
-      background: #eee9e1;
-      text-align: left;
-    }
-    button.work-visual img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .35s ease;
-    }
-    button.work-visual:hover img {
-      transform: scale(1.04);
-    }
-    button.work-visual .visual-number {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(251, 249, 245, .92);
-      color: #51483f;
-      font-size: 11px;
-      letter-spacing: .1em;
-    }
-    button.work-visual .visual-caption {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      z-index: 2;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(52, 49, 45, .68);
-      color: #fff;
-      font-size: 11px;
-      letter-spacing: .1em;
-    }
-
-    button.arrow-link { border: 0; background: transparent; cursor: pointer; }
-    .product-detail-modal { position: fixed; inset: 0; z-index: 1000; display: none; overflow-y: auto; background: rgba(36, 34, 31, .55); padding: 28px 16px; }
-    .product-detail-modal.is-open { display: block; }
-    .product-detail-panel { position: relative; width: min(980px, 100%); margin: 0 auto; padding: clamp(22px, 4vw, 44px); background: #fbf9f5; border-radius: 18px; color: #34312d; }
-    .product-detail-close { position: absolute; top: 12px; right: 16px; border: 0; background: transparent; font-size: 32px; line-height: 1; cursor: pointer; color: #5e574f; }
-    .product-detail-eyebrow { margin: 0 0 8px; color: #9a8976; font-size: 12px; letter-spacing: .16em; }
-    .product-detail-panel h2 { margin: 0 35px 12px 0; font-size: clamp(24px, 3vw, 34px); }
-    .product-detail-description { line-height: 1.9; color: #6a625a; max-width: 760px; }
-    .product-detail-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 22px 0 28px; }
-    .product-detail-meta div { padding: 16px; background: #f1ece4; border-radius: 10px; }
-    .product-detail-meta b { display: block; font-size: 12px; color: #9a8976; margin-bottom: 7px; letter-spacing: .08em; }
-    .product-detail-meta p { margin: 0; line-height: 1.75; font-size: 14px; }
-    .product-slider { position: relative; }
-    .product-slide-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #eee9e1; border-radius: 12px; }
-    .product-slide-caption { margin: 10px 0 0; text-align: center; color: #6a625a; font-size: 13px; }
-    .product-slider-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 16px 0 26px; }
-    .product-slider-controls button { border: 1px solid #d7cec2; border-radius: 999px; background: #fffdfa; color: #51483f; padding: 9px 17px; cursor: pointer; }
-    .product-slide-count { min-width: 48px; text-align: center; color: #786e63; font-size: 13px; }
-    .product-detail-cta { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; background: #5d6b5b; color: #fff !important; text-decoration: none; font-size: 14px; }
-    .product-detail-footer { text-align: center; }
-    @media (max-width: 600px) { .product-detail-meta { grid-template-columns: 1fr; } .product-detail-modal { padding: 10px; } }
-
-    /* 04 / その他のデザイン */
-    .design-group {
-      margin-top: 36px;
-    }
-    .design-group + .design-group {
-      margin-top: 56px;
-      padding-top: 44px;
-      border-top: 1px solid #e7e0d6;
-    }
-    .design-group-header {
-      margin-bottom: 20px;
-    }
-    .design-group-header .mini-tag {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: .14em;
-      color: #a18f7b;
-      margin-bottom: 4px;
-    }
-    .design-group-header h3 {
-      margin: 0 0 6px;
-      font-size: clamp(20px, 2.2vw, 26px);
-    }
-    .design-group-header p {
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
       margin: 0;
-      color: #7b746b;
-      font-size: 14px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", "Noto Sans JP", sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
     }
+    img { max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; }
+    ::selection { color: #fff; background: var(--green); }
 
-    /* バナー制作（3件） */
-    .banner-photo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .design-media-card {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       display: flex;
-      flex-direction: column;
-      width: 100%;
-      padding: 0;
-      border: 1px solid #e7e0d6;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, .65);
-      overflow: hidden;
-      text-align: left;
-      cursor: pointer;
-      font: inherit;
-      color: inherit;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .design-media-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(74, 53, 36, .08);
-    }
-    .design-media-card img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      background: #eee9e1;
-    }
-    .design-media-info {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .design-media-info b {
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .design-media-info small {
-      font-size: 12px;
-      color: #81786d;
-    }
-
-    /* 社員証デザイン（1件＋成果物写真） */
-    .idcard-showcase {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 28px;
       align-items: center;
-      padding: 28px;
-      border: 1px solid #e7e0d6;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, .55);
+      justify-content: space-between;
+      gap: 28px;
+      width: 100%;
+      padding: 17px max(5vw, 24px);
+      background: rgba(247, 247, 242, .88);
+      border-bottom: 1px solid rgba(220, 225, 215, .8);
+      backdrop-filter: blur(16px);
     }
-    .idcard-text h4 {
-      margin: 0 0 10px;
-      font-size: 18px;
+    .logo {
+      display: inline-flex;
+      flex-direction: column;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      line-height: 1.2;
+      white-space: nowrap;
     }
-    .idcard-text p {
-      margin: 0 0 16px;
-      font-size: 14px;
-      line-height: 1.85;
-      color: #6a625a;
+    .logo span {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .28em;
     }
-    .idcard-meta {
-      margin: 0;
-      padding: 14px 16px;
-      background: #f1ece4;
-      border-radius: 10px;
-      font-size: 13px;
-      color: #5e574f;
-      line-height: 1.7;
+    .site-header nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 38px); }
+    .site-header nav a {
+      position: relative;
+      color: #586158;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      transition: color .2s ease;
     }
-    .idcard-photos {
+    .site-header nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 1px;
+      background: var(--green);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease;
+    }
+    .site-header nav a:hover { color: var(--green-dark); }
+    .site-header nav a:hover::after { transform: scaleX(1); }
+
+    main { overflow: hidden; }
+    .hero {
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 5vw;
+      min-height: min(690px, 78vh);
+      padding: 90px max(8vw, 30px) 100px;
+      background:
+        radial-gradient(ellipse at 80% 25%, rgba(222, 231, 218, .9), transparent 38%),
+        linear-gradient(135deg, #f8f8f3 0%, #f0f2eb 100%);
     }
-    .idcard-photos .design-media-card img {
-      aspect-ratio: 4 / 3;
+    .hero-copy { position: relative; z-index: 2; max-width: 610px; }
+    .eyebrow, .section-label, .mini-label, .mini-tag {
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+    }
+    .eyebrow { margin: 0 0 22px; }
+    .hero h1 {
+      margin: 0;
+      color: var(--green-dark);
+      font-size: clamp(50px, 7vw, 88px);
+      font-weight: 600;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+    .hero-text {
+      margin: 28px 0 30px;
+      color: #586158;
+      font-size: clamp(14px, 1.4vw, 17px);
+      line-height: 2.1;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      padding: 13px 0;
+      border-bottom: 1px solid #829386;
+      color: var(--green-dark);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .13em;
+    }
+    .text-link span { font-size: 18px; transition: transform .2s ease; }
+    .text-link:hover span { transform: translate(3px, 3px); }
+
+    .hero-art { position: relative; width: 100%; max-width: 510px; height: 390px; margin: 0 auto; }
+    .art-card {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 4px;
+      background: rgba(255,255,255,.7);
+      box-shadow: var(--shadow);
+    }
+    .art-card span { color: #879388; font-size: 11px; letter-spacing: .14em; }
+    .art-card small { color: #667368; font-size: 9px; letter-spacing: .16em; }
+    .art-card-one { top: 4px; left: 5%; width: 56%; height: 78%; transform: rotate(-7deg); }
+    .art-card-two { right: 2%; bottom: 0; width: 52%; height: 76%; transform: rotate(7deg); }
+    .art-shape { position: absolute; inset: 24% 12% 18%; }
+    .sofa {
+      border-radius: 48% 48% 12% 12%;
+      background: linear-gradient(145deg, #b9c5b7, #718675);
+      box-shadow: inset 0 -18px 0 rgba(48,72,59,.12);
+    }
+    .sofa::before, .sofa::after {
+      position: absolute; bottom: -9%; width: 12%; height: 23%;
+      background: #65766a; content: "";
+    }
+    .sofa::before { left: 14%; } .sofa::after { right: 14%; }
+    .vase {
+      inset: 18% 25% 13%;
+      width: 48%;
+      border-radius: 44% 44% 30% 30% / 25% 25% 18% 18%;
+      background: linear-gradient(90deg, #d8c9b7, #f1e8dc 48%, #cbb9a4);
+      box-shadow: 18px 10px 35px rgba(83,72,58,.12);
+    }
+    .art-note {
+      position: absolute; right: 0; top: 43%;
+      color: var(--green); font-family: Georgia, serif;
+      font-size: 17px; font-style: italic; letter-spacing: .04em;
+      transform: rotate(90deg) translateX(50%); transform-origin: right;
     }
 
+    .section { width: min(1160px, 84vw); margin: 0 auto; padding: 112px 0; }
+    .section-heading {
+      display: grid;
+      grid-template-columns: .34fr 1fr;
+      gap: 30px;
+      align-items: start;
+      margin-bottom: 42px;
+    }
+    .section-label { margin: 8px 0 0; white-space: nowrap; }
+    .section-heading h2, .about-body h2 {
+      margin: 0 0 12px;
+      color: var(--green-dark);
+      font-size: clamp(25px, 2.6vw, 34px);
+      font-weight: 600;
+      letter-spacing: -.045em;
+      line-height: 1.4;
+    }
+    .section-heading > div > p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: clamp(40px, 7vw, 100px);
+      align-items: start;
+      padding-top: 118px;
+      padding-bottom: 118px;
+    }
+    .about-header .section-label { margin-bottom: 36px; }
+    .profile-box { display: flex; align-items: center; gap: 22px; }
+    .profile-thumb {
+      flex: 0 0 116px;
+      width: 116px; height: 116px;
+      overflow: hidden;
+      border: 7px solid #fff;
+      border-radius: 50%;
+      background: var(--sand);
+      box-shadow: 0 8px 30px rgba(48,72,59,.09);
+    }
+    .profile-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-name { margin: 0; color: var(--green-dark); font-size: 22px; font-weight: 600; }
+    .profile-age { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .08em; }
+    .about-body h2 { font-size: clamp(24px, 2.5vw, 31px); }
+    .body-copy { margin: 22px 0 0; color: #646d64; font-size: 14px; line-height: 2.15; }
+    .skills-section { margin-top: 52px; padding-top: 30px; border-top: 1px solid var(--line); }
+    .skills-heading { margin: 0 0 25px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .17em; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+    .skill-item { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 15px; align-items: start; }
+    .skill-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 54px; height: 54px;
+      border: 1px solid #d5dfd3; border-radius: 17px;
+      background: var(--sage); color: var(--green);
+      font-size: 19px; font-weight: 700; letter-spacing: -.06em;
+    }
+    .skill-icon.html { font-size: 13px; letter-spacing: -.04em; }
+    .skill-icon.wordpress { font-family: Georgia, serif; font-size: 30px; }
+    .skill-icon.other { border-color: #eadfd4; background: #f4ece5; color: #a67c63; font-size: 28px; }
+    .skill-copy h3 { margin: 0 0 6px; color: var(--ink); font-size: 16px; font-weight: 700; }
+    .skill-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+
+    .works-section { max-width: none; width: 100%; padding-right: 8vw; padding-left: 8vw; background: #eef1eb; }
+    .works-section .section-heading, .photo-section .section-heading, .banner-section .section-heading { width: min(1160px, 100%); margin-right: auto; margin-left: auto; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 24px; width: min(1160px, 100%); margin: 0 auto; }
+    .work-card { min-width: 0; }
+    button.work-visual {
+      position: relative; display: block; width: 100%; aspect-ratio: 1 / 1;
+      padding: 0; overflow: hidden; border: 0; border-radius: 5px;
+      background: #e4e6df; text-align: left; cursor: pointer;
+    }
+    button.work-visual img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+    button.work-visual:hover img { transform: scale(1.045); }
+    .visual-number, .visual-caption { position: absolute; z-index: 2; padding: 6px 11px; border-radius: 3px; font-size: 9px; letter-spacing: .13em; }
+    .visual-number { top: 13px; left: 13px; background: rgba(255,255,255,.9); color: var(--green-dark); }
+    .visual-caption { right: 13px; bottom: 13px; background: rgba(37,43,39,.72); color: #fff; }
+    .work-meta { display: flex; justify-content: space-between; gap: 14px; align-items: center; padding: 17px 2px 0; }
+    .work-meta h3 { margin: 0 0 4px; color: var(--ink); font-size: 15px; font-weight: 700; }
+    .work-meta p { margin: 0; color: var(--muted); font-size: 11px; }
+    button.arrow-link { flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid #cbd5c9; border-radius: 50%; background: transparent; color: var(--green); cursor: pointer; transition: .2s ease; }
+    button.arrow-link:hover { color: #fff; background: var(--green); }
+    .note { width: min(1160px, 100%); margin: 30px auto 0; color: var(--muted); font-size: 11px; }
+
+    .photo-section { padding-top: 112px; }
+    .gallery-intro { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 28px; }
+    .gallery-intro p { margin: 0; color: var(--muted); font-size: 13px; line-height: 2; }
+    .mini-label { flex: 0 0 auto; padding-bottom: 4px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
+    .gallery-grid .media-card { display: block; width: 100%; min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: #fff; text-align: left; cursor: pointer; }
+    .gallery-grid .media-card img { display: block; width: 100%; aspect-ratio: 6 / 5; object-fit: cover; transition: transform .4s ease; }
+    .gallery-grid .media-card:hover img { transform: scale(1.035); }
+    .media-info { display: flex; flex-direction: column; gap: 3px; padding: 12px 13px; }
+    .media-info b { color: var(--ink); font-size: 11px; font-weight: 600; }
+    .media-info small { color: var(--muted); font-size: 10px; }
+
+    .banner-section { max-width: none; width: 100%; padding-right: 8vw; padding-left: 8vw; background: #f0eee8; }
+    .design-group { width: min(1160px,100%); margin: 36px auto 0; }
+    .design-group + .design-group { margin-top: 58px; padding-top: 48px; border-top: 1px solid #deded4; }
+    .design-group-header { margin-bottom: 20px; }
+    .design-group-header .mini-tag { display: inline-block; margin-bottom: 7px; color: #9b806c; font-size: 9px; letter-spacing: .18em; }
+    .design-group-header h3 { margin: 0 0 5px; color: var(--green-dark); font-size: 23px; font-weight: 600; }
+    .design-group-header p { margin: 0; color: var(--muted); font-size: 12px; }
+    .banner-photo-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+    .design-media-card { display: flex; flex-direction: column; width: 100%; padding: 0; overflow: hidden; border: 1px solid #e4e2d9; border-radius: 8px; background: rgba(255,255,255,.82); text-align: left; cursor: pointer; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
+    .design-media-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .design-media-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--sand); }
+    .design-media-info { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; }
+    .design-media-info b { font-size: 13px; font-weight: 600; }
+    .design-media-info small { color: var(--muted); font-size: 11px; }
+    .idcard-showcase { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; padding: 28px; border: 1px solid #e3e1d8; border-radius: 12px; background: rgba(255,255,255,.62); }
+    .idcard-text h4 { margin: 0 0 10px; color: var(--green-dark); font-size: 18px; }
+    .idcard-text p { margin: 0 0 16px; color: #687168; font-size: 12px; line-height: 1.95; }
+    .idcard-meta { padding: 14px 16px; border-radius: 7px; background: #edf0e9; color: #59645b !important; }
+    .idcard-photos { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .idcard-photos .design-media-card img { aspect-ratio: 4 / 3; }
+
+    .contact-section { padding: 105px 24px 110px; background: var(--green-dark); color: #fff; text-align: center; }
+    .contact-section .section-label { color: #c4d2c4; }
+    .contact-section h2 { margin: 18px 0 8px; font-family: Georgia, serif; font-size: clamp(34px,5vw,58px); font-weight: 400; letter-spacing: -.04em; }
+    .contact-section > p:not(.section-label) { color: #d4ddd4; font-size: 13px; }
+    .contact-small { margin-top: 35px; font-size: 9px !important; letter-spacing: .2em; }
+    footer { display: flex; justify-content: space-between; align-items: center; padding: 25px max(8vw,24px); background: #263a30; color: #d9e0d8; }
+    footer .logo { color: #fff; font-size: 14px; }
+    footer .logo span { color: #b9c8b9; }
+    footer small { font-size: 10px; letter-spacing: .06em; }
+
+    .product-detail-modal { position: fixed; inset: 0; z-index: 1000; display: none; overflow-y: auto; padding: 28px 16px; background: rgba(24,34,28,.72); backdrop-filter: blur(8px); }
+    .product-detail-modal.is-open { display: block; }
+    .product-detail-panel { position: relative; width: min(980px,100%); margin: 0 auto; padding: clamp(22px,4vw,44px); border-radius: 16px; background: #fbfcf8; color: var(--ink); box-shadow: var(--shadow); }
+    .product-detail-close { position: absolute; top: 12px; right: 16px; border: 0; background: transparent; color: var(--muted); font-size: 32px; cursor: pointer; }
+    .product-detail-eyebrow { margin: 0 0 8px; color: var(--green); font-size: 10px; letter-spacing: .18em; }
+    .product-detail-panel h2 { margin: 0 35px 12px 0; color: var(--green-dark); font-size: clamp(23px,3vw,34px); }
+    .product-detail-description { max-width: 760px; color: var(--muted); line-height: 1.9; }
+    .product-detail-meta { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 22px 0 28px; }
+    .product-detail-meta div { padding: 16px; border-radius: 8px; background: var(--sage); }
+    .product-detail-meta b { display: block; margin-bottom: 7px; color: var(--green); font-size: 10px; letter-spacing: .1em; }
+    .product-detail-meta p { margin: 0; font-size: 13px; line-height: 1.75; }
+    .product-slide-image { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 9px; background: var(--sand); object-fit: contain; }
+    .product-slide-caption { margin: 10px 0 0; color: var(--muted); text-align: center; font-size: 12px; }
+    .product-slider-controls { display: flex; justify-content: center; align-items: center; gap: 18px; margin: 16px 0 26px; }
+    .product-slider-controls button { padding: 8px 16px; border: 1px solid #d7dfd5; border-radius: 99px; background: #fff; color: var(--green-dark); cursor: pointer; }
+    .product-slide-count { min-width: 48px; color: var(--muted); text-align: center; font-size: 12px; }
+    .product-detail-footer { text-align: center; }
+    .product-detail-cta { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 99px; background: var(--green); color: #fff !important; text-decoration: none; font-size: 12px; transition: background .2s ease; }
+    .product-detail-cta:hover { background: var(--green-dark); }
+    .lightbox { position: fixed; inset: 0; z-index: 1100; display: none; align-items: center; justify-content: center; padding: 40px 20px; background: rgba(20,26,22,.9); }
+    .lightbox.is-open { display: flex; }
+    .lightbox-content { max-width: min(1100px,95vw); text-align: center; }
+    .lightbox-content img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; object-fit: contain; }
+    .lightbox-content p { color: #fff; font-size: 12px; }
+    .lightbox-close { position: absolute; top: 18px; right: 25px; border: 0; background: transparent; color: #fff; font-size: 36px; cursor: pointer; }
+    .mobile-only { display: none; }
+
     @media (max-width: 900px) {
-      .banner-photo-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .idcard-showcase {
-        grid-template-columns: 1fr;
-        padding: 20px;
-      }
+      .site-header { padding-right: 24px; padding-left: 24px; }
+      .site-header nav { gap: 14px; }
+      .site-header nav a { font-size: 9px; }
+      .hero { min-height: 570px; padding-right: 6vw; padding-left: 6vw; }
+      .section { width: 88vw; }
+      .works-section, .banner-section { padding-right: 6vw; padding-left: 6vw; }
+      .intro { gap: 40px; }
+      .work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
-    @media (max-width: 600px) {
-      .banner-photo-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 650px) {
+      html { scroll-padding-top: 110px; }
+      .site-header { position: relative; flex-direction: column; gap: 14px; padding: 16px 16px 13px; }
+      .logo { align-items: center; font-size: 15px; }
+      .site-header nav { width: 100%; justify-content: center; flex-wrap: wrap; gap: 9px 17px; }
+      .site-header nav a { font-size: 8px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; gap: 38px; padding: 76px 7vw 65px; }
+      .hero h1 { font-size: clamp(48px,13vw,68px); }
+      .hero-text { margin: 22px 0; font-size: 13px; }
+      .hero-art { width: 90%; height: 280px; }
+      .art-note { right: -12px; font-size: 13px; }
+      .section { width: 86vw; padding-top: 78px; padding-bottom: 78px; }
+      .section-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
+      .section-label { margin-top: 0; }
+      .section-heading h2, .about-body h2 { font-size: 24px; }
+      .intro { grid-template-columns: 1fr; gap: 34px; padding-top: 78px; padding-bottom: 78px; }
+      .about-header .section-label { margin-bottom: 20px; }
+      .profile-thumb { flex-basis: 88px; width: 88px; height: 88px; }
+      .profile-name { font-size: 19px; }
+      .body-copy { font-size: 12px; }
+      .skills-section { margin-top: 36px; padding-top: 24px; }
+      .skills-grid { grid-template-columns: 1fr; gap: 22px; }
+      .skill-item { grid-template-columns: 50px minmax(0,1fr); gap: 13px; }
+      .skill-icon { width: 46px; height: 46px; border-radius: 14px; font-size: 17px; }
+      .skill-icon.wordpress { font-size: 26px; }
+      .skill-copy h3 { font-size: 14px; }
+      .skill-copy p { font-size: 11px; }
+      .works-section, .banner-section { padding-right: 7vw; padding-left: 7vw; }
+      .work-grid { grid-template-columns: 1fr 1fr; gap: 25px 13px; }
+      .work-meta { align-items: flex-start; gap: 6px; padding-top: 10px; }
+      .work-meta h3 { font-size: 12px; }
+      .work-meta p { font-size: 10px; }
+      button.arrow-link { flex-basis: 29px; width: 29px; height: 29px; }
+      .visual-number, .visual-caption { padding: 4px 7px; font-size: 7px; }
+      .visual-number { top: 7px; left: 7px; }
+      .visual-caption { right: 7px; bottom: 7px; }
+      .note { font-size: 10px; }
+      .gallery-intro { display: block; }
+      .gallery-intro p { font-size: 11px; }
+      .mini-label { display: block; margin-top: 14px; }
+      .gallery-grid { gap: 10px; }
+      .media-info { padding: 9px; }
+      .media-info b { font-size: 10px; }
+      .media-info small { font-size: 9px; }
+      .banner-photo-grid { grid-template-columns: 1fr; gap: 14px; }
+      .design-group-header h3 { font-size: 20px; }
+      .design-group-header p { font-size: 11px; }
+      .idcard-showcase { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
+      .idcard-text h4 { font-size: 16px; }
+      .idcard-text p { font-size: 11px; }
+      .contact-section { padding: 78px 20px; }
+      .contact-section h2 { font-size: 36px; }
+      footer { padding: 20px 7vw; }
+      footer small { font-size: 8px; }
+      .product-detail-modal { padding: 10px; }
+      .product-detail-meta { grid-template-columns: 1fr; }
+      .product-slider-controls { gap: 9px; }
+      .product-slider-controls button { padding: 7px 11px; font-size: 11px; }
+      .mobile-only { display: initial; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+/* 見出しサイズをバナー制作に統一 */
+.hero h1,
+.section-heading h2,
+.about-body h2 {
+  font-size: 23px;
+}
+
+@media (max-width: 650px) {
+  .hero h1,
+  .section-heading h2,
+  .about-body h2 {
+    font-size: 20px;
+  }
+}
   </style>
 </head>
 <body>
@@ -253,7 +444,7 @@
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">EC DESIGN / PHOTOGRAPHY</p>
-        <h1>実際の暮らしを<br>イメージできるデザインを目指しています。</h1>
+        <h1>M.ISHIGAKI</h1>
         <p class="hero-text">商品ページ制作・商品撮影を通して、<br>商品の魅力が伝わるビジュアルづくりを目指しています。</p>
         <a class="text-link" href="#product">WORKSを見る <span>↘</span></a>
       </div>
@@ -285,11 +476,50 @@
       <!-- 右側の文章・スキルエリア -->
       <div class="about-body">
         <h2>商品の特徴を、<br class="mobile-only">わかりやすく・魅力的に。</h2>
-        <p class="body-copy">大学でインテリアデザインを学び、空間や家具への関心を深める。<br>
-その後、家具・インテリアを扱う企業に入社し、ECデザインや商品撮影に携わる。<br>ECサイトの商品ページ制作を中心に、企画・構成から商品撮影、画像編集、ページ制作まで幅広く担当しています。<br>
+        <p class="body-copy">大学でインテリアデザインを学び、空間や家具への関心を深めました。<br>
+その後、インテリアを扱う企業に入社し、ECデザインや商品撮影に携わっています。<br>ECサイトの商品ページ制作を中心に、企画・ディレクションから商品撮影、画像編集、ページ制作まで幅広く担当しています。<br>
 商品の特徴や魅力を的確に捉え、ターゲットや商品の特性に合わせた見せ方を工夫しています。<br>
 AIを活用した生成画像の制作も取り入れ、商品や用途に合わせたビジュアル表現の幅を広げています。</p>
-        <div class="skill-tags"><span>Photoshop</span><span>Illustrator</span><span>商品撮影</span><span>画像編集</span><span>HTML</span><span>Wordpress</span></div>
+        <div class="skills-section">
+          <h3 class="skills-heading">SKILLS / 使用ツール・対応業務</h3>
+          <div class="skills-grid">
+            <article class="skill-item">
+              <div class="skill-icon" aria-hidden="true">Ai</div>
+              <div class="skill-copy">
+                <h3>Illustrator</h3>
+                <p>ロゴやアイコンの作成、商品カートンや組立説明書データの作成などに使用しています。全体のバランスを意識した構成が得意です。</p>
+              </div>
+            </article>
+            <article class="skill-item">
+              <div class="skill-icon" aria-hidden="true">Ps</div>
+              <div class="skill-copy">
+                <h3>Photoshop</h3>
+                <p>バナーや商品ページ画像の制作を中心に使用しています。色味やトーンを整え、商品の魅力が伝わる画像編集を行います。</p>
+              </div>
+            </article>
+            <article class="skill-item">
+              <div class="skill-icon html" aria-hidden="true">HTML</div>
+              <div class="skill-copy">
+                <h3>HTML</h3>
+                <p>商品ページの構成や、レイアウト調整などの更新作業が可能です。AIを使用し、コードの修正等をしています。</p>
+              </div>
+            </article>
+            <article class="skill-item">
+              <div class="skill-icon wordpress" aria-hidden="true">W</div>
+              <div class="skill-copy">
+                <h3>WordPress</h3>
+                <p>テーマのカスタマイズや更新業務を担当していました。既存デザインの反映や画像差し替えなど、運用ベースの調整が可能です。</p>
+              </div>
+            </article>
+            <article class="skill-item">
+              <div class="skill-icon other" aria-hidden="true">▱</div>
+              <div class="skill-copy">
+                <h3>その他</h3>
+                <p>楽天・Yahoo!・Amazonなど各モールの画像仕様を理解し、媒体に合わせた画像制作が可能です。商品撮影や画像編集にも対応しています。</p>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
