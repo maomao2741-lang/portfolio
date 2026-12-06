@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="M. IshigakiのECデザイン・商品撮影ポートフォリオ">
+  <title>M. ISHIGAKI | EC Design Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .gallery-grid .media-card {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+      cursor: pointer;
+    }
+    .gallery-grid .media-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 6 / 5;
+      height: auto;
+      object-fit: cover;
+    }
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .gallery-grid { gap: 12px; }
+    }
+
+    /* 商品ページ制作：サムネイル画像ボタン（正方形） */
+    .product-open { cursor: pointer; font: inherit; color: inherit; }
+    button.work-visual {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      background: #eee9e1;
+      text-align: left;
+    }
+    button.work-visual img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    button.work-visual:hover img {
+      transform: scale(1.04);
+    }
+    button.work-visual .visual-number {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(251, 249, 245, .92);
+      color: #51483f;
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+    button.work-visual .visual-caption {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 49, 45, .68);
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+
+    button.arrow-link { border: 0; background: transparent; cursor: pointer; }
+    .product-detail-modal { position: fixed; inset: 0; z-index: 1000; display: none; overflow-y: auto; background: rgba(36, 34, 31, .55); padding: 28px 16px; }
+    .product-detail-modal.is-open { display: block; }
+    .product-detail-panel { position: relative; width: min(980px, 100%); margin: 0 auto; padding: clamp(22px, 4vw, 44px); background: #fbf9f5; border-radius: 18px; color: #34312d; }
+    .product-detail-close { position: absolute; top: 12px; right: 16px; border: 0; background: transparent; font-size: 32px; line-height: 1; cursor: pointer; color: #5e574f; }
+    .product-detail-eyebrow { margin: 0 0 8px; color: #9a8976; font-size: 12px; letter-spacing: .16em; }
+    .product-detail-panel h2 { margin: 0 35px 12px 0; font-size: clamp(24px, 3vw, 34px); }
+    .product-detail-description { line-height: 1.9; color: #6a625a; max-width: 760px; }
+    .product-detail-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 22px 0 28px; }
+    .product-detail-meta div { padding: 16px; background: #f1ece4; border-radius: 10px; }
+    .product-detail-meta b { display: block; font-size: 12px; color: #9a8976; margin-bottom: 7px; letter-spacing: .08em; }
+    .product-detail-meta p { margin: 0; line-height: 1.75; font-size: 14px; }
+    .product-slider { position: relative; }
+    .product-slide-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #eee9e1; border-radius: 12px; }
+    .product-slide-caption { margin: 10px 0 0; text-align: center; color: #6a625a; font-size: 13px; }
+    .product-slider-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 16px 0 26px; }
+    .product-slider-controls button { border: 1px solid #d7cec2; border-radius: 999px; background: #fffdfa; color: #51483f; padding: 9px 17px; cursor: pointer; }
+    .product-slide-count { min-width: 48px; text-align: center; color: #786e63; font-size: 13px; }
+    .product-detail-cta { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; background: #5d6b5b; color: #fff !important; text-decoration: none; font-size: 14px; }
+    .product-detail-footer { text-align: center; }
+    @media (max-width: 600px) { .product-detail-meta { grid-template-columns: 1fr; } .product-detail-modal { padding: 10px; } }
+
+    /* 04 / その他のデザイン */
+    .design-group {
+      margin-top: 36px;
+    }
+    .design-group + .design-group {
+      margin-top: 56px;
+      padding-top: 44px;
+      border-top: 1px solid #e7e0d6;
+    }
+    .design-group-header {
+      margin-bottom: 20px;
+    }
+    .design-group-header .mini-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: #a18f7b;
+      margin-bottom: 4px;
+    }
+    .design-group-header h3 {
+      margin: 0 0 6px;
+      font-size: clamp(20px, 2.2vw, 26px);
+    }
+    .design-group-header p {
+      margin: 0;
+      color: #7b746b;
+      font-size: 14px;
+    }
+
+    /* バナー制作（3件） */
+    .banner-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .design-media-card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 0;
+      border: 1px solid #e7e0d6;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .65);
+      overflow: hidden;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .design-media-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(74, 53, 36, .08);
+    }
+    .design-media-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #eee9e1;
+    }
+    .design-media-info {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .design-media-info b {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .design-media-info small {
+      font-size: 12px;
+      color: #81786d;
+    }
+
+    /* 社員証デザイン（1件＋成果物写真） */
+    .idcard-showcase {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 28px;
+      border: 1px solid #e7e0d6;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .55);
+    }
+    .idcard-text h4 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .idcard-text p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.85;
+      color: #6a625a;
+    }
+    .idcard-meta {
+      margin: 0;
+      padding: 14px 16px;
+      background: #f1ece4;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #5e574f;
+      line-height: 1.7;
+    }
+    .idcard-photos {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .idcard-photos .design-media-card img {
+      aspect-ratio: 4 / 3;
+    }
+
+    @media (max-width: 900px) {
+      .banner-photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .idcard-showcase {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+    @media (max-width: 600px) {
+      .banner-photo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">M. ISHIGAKI<span>PORTFOLIO</span></a>
+    <nav aria-label="メインナビゲーション">
+      <a href="#about">ABOUT</a>
+      <a href="#product">PRODUCT PAGE</a>
+      <a href="#photo">PHOTO</a>
+      <a href="#other-design">OTHER DESIGN</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">EC DESIGN / PHOTOGRAPHY</p>
+        <h1>実際の暮らしを<br>イメージできるデザインを目指しています。</h1>
+        <p class="hero-text">商品ページ制作・商品撮影を通して、<br>商品の魅力が伝わるビジュアルづくりを目指しています。</p>
+        <a class="text-link" href="#product">WORKSを見る <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="ポートフォリオのイメージ">
+        <div class="art-card art-card-one"><span>01</span><div class="art-shape sofa"></div><small>PRODUCT DESIGN</small></div>
+        <div class="art-card art-card-two"><span>02</span><div class="art-shape vase"></div><small>PHOTOGRAPHY</small></div>
+        <div class="art-note">Design with care.</div>
+      </div>
+    </section>
+
+    <section class="intro section" id="about">
+      <div class="about-header">
+        <p class="section-label">01 / ABOUT</p>
+        
+        <!-- 見出し下に配置する顔写真・名前・年齢エリア -->
+        <div class="profile-box">
+          <div class="profile-thumb">
+            <img src="assets/photos/profile.jpg" alt="M. Ishigakiの顔写真">
+          </div>
+          <div class="profile-info">
+            <h3 class="profile-name">
+              Mao Ishigaki 
+              <span class="profile-age">(Age: 25)</span>
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側の文章・スキルエリア -->
+      <div class="about-body">
+        <h2>商品の特徴を、<br class="mobile-only">わかりやすく・魅力的に。</h2>
+        <p class="body-copy">大学でインテリアデザインを学び、空間や家具への関心を深める。<br>
+その後、家具・インテリアを扱う企業に入社し、ECデザインや商品撮影に携わる。<br>ECサイトの商品ページ制作を中心に、企画・構成から商品撮影、画像編集、ページ制作まで幅広く担当しています。<br>
+商品の特徴や魅力を的確に捉え、ターゲットや商品の特性に合わせた見せ方を工夫しています。<br>
+AIを活用した生成画像の制作も取り入れ、商品や用途に合わせたビジュアル表現の幅を広げています。</p>
+        <div class="skill-tags"><span>Photoshop</span><span>Illustrator</span><span>商品撮影</span><span>画像編集</span><span>HTML</span><span>Wordpress</span></div>
+      </div>
+    </section>
+
+    <section class="section works-section" id="product">
+      <div class="section-heading">
+        <p class="section-label">02 / PICK UP WORKS</p>
+        <div><h2>商品ページ制作</h2><p>商品の特徴や使用シーンに合わせて、伝わりやすいページづくりを目指しています。</p></div>
+      </div>
+      <div class="work-grid">
+        <article class="work-card">
+          <button class="work-visual product-open" type="button" onclick="openProductDetail('kids')" aria-label="キッズデスク＆チェアセットの制作詳細を見る">
+            <span class="visual-number">PICK UP 01</span>
+            <img src="assets/products/kids00.jpg" alt="キッズデスク＆チェアセット">
+            <span class="visual-caption">KIDS FURNITURE</span>
+          </button>
+          <div class="work-meta"><div><h3>キッズデスク＆チェアセット</h3><p>使用シーンやサイズ感を伝える見せ方</p></div><button class="arrow-link product-open" type="button" onclick="openProductDetail('kids')" aria-label="制作詳細を見る">↗</button></div>
+        </article>
+        <article class="work-card">
+          <button class="work-visual product-open" type="button" onclick="openProductDetail('tv')" aria-label="電動昇降TVスタンドの制作詳細を見る">
+            <span class="visual-number">PICK UP 02</span>
+            <img src="assets/products/tv00.jpg" alt="電動昇降TVスタンド">
+            <span class="visual-caption">TV STAND</span>
+          </button>
+          <div class="work-meta"><div><h3>電動昇降TVスタンド</h3><p>機能・使いやすさを伝える商品ページ</p></div><button class="arrow-link product-open" type="button" onclick="openProductDetail('tv')" aria-label="制作詳細を見る">↗</button></div>
+        </article>
+        <article class="work-card">
+          <button class="work-visual product-open" type="button" onclick="openProductDetail('cupboard')" aria-label="ヴィンテージ食器棚の制作詳細を見る">
+            <span class="visual-number">PICK UP 03</span>
+            <img src="assets/products/cupboard00.jpg" alt="ヴィンテージ食器棚">
+            <span class="visual-caption">VINTAGE CUPBOARD</span>
+          </button>
+          <div class="work-meta"><div><h3>ヴィンテージ食器棚</h3><p>素材感やインテリアとの調和を表現</p></div><button class="arrow-link product-open" type="button" onclick="openProductDetail('cupboard')" aria-label="制作詳細を見る">↗</button></div>
+        </article>
+        <article class="work-card">
+          <button class="work-visual product-open" type="button" onclick="openProductDetail('sofa')" aria-label="大人かわいいソファの制作詳細を見る">
+            <span class="visual-number">PICK UP 04</span>
+            <img src="assets/products/sofa00.jpg" alt="大人かわいいソファ">
+            <span class="visual-caption">PRODUCT 04</span>
+          </button>
+          <div class="work-meta"><div><h3>大人かわいいソファ</h3><p>商品の特徴や使用シーンを伝える構成</p></div><button class="arrow-link product-open" type="button" onclick="openProductDetail('sofa')" aria-label="制作詳細を見る">↗</button></div>
+        </article>
+        <article class="work-card">
+          <button class="work-visual product-open" type="button" onclick="openProductDetail('box')" aria-label="宅配ボックスの制作詳細を見る">
+            <span class="visual-number">PICK UP 05</span>
+            <img src="assets/products/box00.jpg" alt="宅配ボックス">
+            <span class="visual-caption">PRODUCT 05</span>
+          </button>
+          <div class="work-meta"><div><h3>宅配ボックス</h3><p>機能やサイズ感をわかりやすく整理</p></div><button class="arrow-link product-open" type="button" onclick="openProductDetail('box')" aria-label="制作詳細を見る">↗</button></div>
+        </article>
+        <article class="work-card">
+          <button class="work-visual product-open" type="button" onclick="openProductDetail('fresh')" aria-label="さわやかな食器棚の制作詳細を見る">
+            <span class="visual-number">PICK UP 06</span>
+            <img src="assets/products/fresh00.jpg" alt="さわやかな食器棚">
+            <span class="visual-caption">PRODUCT 06</span>
+          </button>
+          <div class="work-meta"><div><h3>さわやかな食器棚</h3><p>暮らしに馴染むビジュアル表現</p></div><button class="arrow-link product-open" type="button" onclick="openProductDetail('fresh')" aria-label="制作詳細を見る">↗</button></div>
+        </article>
+      </div>
+      <p class="note">各作品の画像をクリックすると、制作内容・写真スライド・公開ページへのリンクを確認できます。</p>
+    </section>
+
+    <section class="section photo-section" id="photo">
+      <div class="section-heading">
+        <p class="section-label">03 / PHOTO GALLERY</p>
+        <div><h2>商品撮影ギャラリー</h2><p>社内スタジオにて撮影した写真をまとめています。</p></div>
+      </div>
+      <div class="gallery-intro"><p>商品の魅力や特徴を引き出し、伝わりやすい写真撮影を心がけています。<br>
+構図やライティング、スタイリングを工夫し、商品の色味や素材感を丁寧に表現しています。<br>
+実際の暮らしの中での使用シーンをイメージできるよう、商品に合わせた撮影・画像編集を行っています。<br>写真をクリックすると拡大表示できます。</p><span class="mini-label">PHOTOGRAPHY / RETOUCH</span></div>
+      <div class="gallery-grid">
+        <button class="media-card" type="button" onclick="showLightbox('assets/photos/photo01.jpg', '商品撮影01')">
+          <img src="assets/photos/photo01.jpg" alt="商品撮影01">
+          <span class="media-info"><b>商品撮影01:スタイリング・空間演出</b><small>テレビスタンド・リビング</small></span>
+        </button>
+        <button class="media-card" type="button" onclick="showLightbox('assets/photos/photo02.jpg', '商品撮影02')">
+          <img src="assets/photos/photo02.jpg" alt="商品撮影02">
+          <span class="media-info"><b>商品撮影02:商品比較・色味表現</b><small>カフェテリアチェア</small></span>
+        </button>
+        <button class="media-card" type="button" onclick="showLightbox('assets/photos/photo03.jpg', '商品撮影03')">
+          <img src="assets/photos/photo03.jpg" alt="商品撮影03">
+          <span class="media-info"><b>商品撮影03:ライティング・質感表現</b><small>センサーライト</small></span>
+        </button>
+        <button class="media-card" type="button" onclick="showLightbox('assets/photos/photo04.jpg', '商品撮影04')">
+          <img src="assets/photos/photo04.jpg" alt="商品撮影04">
+          <span class="media-info"><b>商品撮影04:商品ディスプレイ</b><small>キッズデスク&amp;チェア</small></span>
+        </button>
+        <button class="media-card" type="button" onclick="showLightbox('assets/photos/photo05.jpg', '商品撮影05')">
+          <img src="assets/photos/photo05.jpg" alt="商品撮影05">
+          <span class="media-info"><b>商品撮影05:ライフスタイル撮影</b><small>テレビスタンド</small></span>
+        </button>
+        <button class="media-card" type="button" onclick="showLightbox('assets/photos/photo06.jpg', '商品撮影06')">
+          <img src="assets/photos/photo06.jpg" alt="商品撮影06">
+          <span class="media-info"><b>商品撮影06:モデルを使用した使用シーン①</b><small>テレビスタンド・リビング</small></span>
+        </button>
+        <button class="media-card" type="button" onclick="showLightbox('assets/photos/photo07.jpg', '商品撮影07')">
+          <img src="assets/photos/photo07.jpg" alt="商品撮影07">
+          <span class="media-info"><b>商品撮影07:モデルを使用した使用シーン②</b><small>テレビスタンド・リビング</small></span>
+        </button>
+        <button class="media-card" type="button" onclick="showLightbox('assets/photos/photo08.jpg', '商品撮影08')">
+          <img src="assets/photos/photo08.jpg" alt="商品撮影08">
+          <span class="media-info"><b>商品撮影08:モデルを使用した使用シーン③</b><small>サイドテーブル</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section banner-section" id="other-design">
+      <div class="section-heading">
+        <p class="section-label">04 / OTHER DESIGN</p>
+        <div>
+          <h2>その他のデザイン</h2>
+          <p>商品ページ以外にも、バナー制作や社内で使用するツール類のデザインを担当しています。</p>
+        </div>
+      </div>
+
+      <!-- バナー制作（3件） -->
+      <div class="design-group">
+        <div class="design-group-header">
+          <span class="mini-tag">BANNER DESIGN</span>
+          <h3>バナー制作</h3>
+          <p>商品やキャンペーンの魅力を短く、わかりやすく伝える構成を意識して制作しています。クリックで拡大表示できます。</p>
+        </div>
+        <div class="banner-photo-grid">
+          <button class="design-media-card" type="button" onclick="showLightbox('assets/banners/banner01.jpg', 'バナー制作01')">
+            <img src="assets/banners/banner01.jpg" alt="バナー制作01">
+            <span class="design-media-info">
+              <b>バナー制作 01</b>
+              <small>北欧インテリア特集 / ECサイト用</small>
+            </span>
+          </button>
+          <button class="design-media-card" type="button" onclick="showLightbox('assets/banners/banner02.jpg', 'バナー制作02')">
+            <img src="assets/banners/banner02.jpg" alt="バナー制作02">
+            <span class="design-media-info">
+              <b>バナー制作 02</b>
+              <small>ヴィンテージインテリア特集 / ECサイト用</small>
+            </span>
+          </button>
+          <button class="design-media-card" type="button" onclick="showLightbox('assets/banners/banner03.jpg', 'バナー制作03')">
+            <img src="assets/banners/banner03.jpg" alt="バナー制作03">
+            <span class="design-media-info">
+              <b>バナー制作 03</b>
+              <small>大人かわいいインテリア特集 / ECサイト用</small>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 社員証デザイン（1件＋成果物写真） -->
+      <div class="design-group">
+        <div class="design-group-header">
+          <span class="mini-tag">GRAPHIC / TOOL DESIGN</span>
+          <h3>社員証デザイン</h3>
+          <p>社内で使用する社員証のデザインを担当しました。実際の仕上がり写真を掲載しています。</p>
+        </div>
+        <div class="idcard-showcase">
+          <div class="idcard-text">
+            <h4>社内用 社員証デザイン</h4>
+            <p>企業のイメージに馴染む清潔感のあるレイアウトと、氏名や所属が一目で確認しやすい視認性を意識して制作しました。印刷・カード加工後の見栄えまで考慮して配色や文字サイズを調整しています。</p>
+            <p class="idcard-meta">
+              <strong>担当範囲：</strong>デザイン・レイアウト制作 / 入稿データ作成<br>
+              <strong>使用ツール：</strong>Illustrator / Photoshop
+            </p>
+          </div>
+          <div class="idcard-photos">
+            <button class="design-media-card" type="button" onclick="showLightbox('assets/other/idcard-photo.jpg', '社員証デザイン（成果物写真）')">
+              <img src="assets/other/idcard-photo.jpg" alt="社員証の成果物写真">
+              <span class="design-media-info">
+                <b>成果物写真</b>
+                <small>実際の仕上がり</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <p class="section-label">05 / CONTACT</p>
+      <h2>Thank you for viewing.</h2>
+      <p>ご覧いただきありがとうございます。</p>
+      <p class="contact-small">M. ISHIGAKI · EC DESIGN / PHOTOGRAPHY</p>
+    </section>
+  </main>
+  <footer><a class="logo" href="#top">M. ISHIGAKI<span>PORTFOLIO</span></a><small>© M. ISHIGAKI Portfolio</small></footer>
+
+  <div class="product-detail-modal" id="product-detail-modal" aria-hidden="true">
+    <section class="product-detail-panel" role="dialog" aria-modal="true" aria-labelledby="product-detail-title">
+      <button class="product-detail-close" type="button" onclick="closeProductDetail()" aria-label="閉じる">×</button>
+      <p class="product-detail-eyebrow">PRODUCT PAGE / WORK DETAIL</p>
+      <h2 id="product-detail-title">商品名</h2>
+      <p class="product-detail-description" id="product-detail-description"></p>
+      <div class="product-detail-meta">
+        <div><b>DESIGN POINT</b><p id="product-detail-point"></p></div>
+        <div><b>MY ROLE</b><p id="product-detail-role">実際に担当した工程に合わせて記載</p></div>
+      </div>
+      <div class="product-slider">
+        <img class="product-slide-image" id="product-slide-image" src="" alt="">
+        <p class="product-slide-caption" id="product-slide-caption"></p>
+      </div>
+      <div class="product-slider-controls">
+        <button type="button" onclick="changeProductSlide(-1)">← 前へ</button>
+        <span class="product-slide-count" id="product-slide-count">1 / 5</span>
+        <button type="button" onclick="changeProductSlide(1)">次へ →</button>
+      </div>
+      <div class="product-detail-footer">
+        <a class="product-detail-cta" id="product-detail-link" href="#" target="_blank" rel="noopener noreferrer">商材王で商品ページを見る ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="閉じる">×</button>
+    <div class="lightbox-content"><img src="" alt="" id="lightbox-image"><p id="lightbox-caption"></p></div>
+  </div>
+
+  <script>
+    const productDetails = {
+      tv: {
+        title: '電動昇降TVスタンド',
+        description: '電動昇降機能の使いやすさや、リビングでの使用イメージが伝わるように構成した商品ページ。機能説明とビジュアルのバランスを意識し、商品の魅力をわかりやすく伝えます。',
+        point: '昇降機能などの特徴を整理し、暮らしの中で使うイメージが伝わる写真・説明を組み合わせる。',
+        url: 'https://www.shozaioh.com/product_908611.html',
+        images: [
+          ['assets/products/tv01.jpg', 'メインビジュアル'],
+          ['assets/products/tv02.jpg', '機能・特徴の紹介'],
+          ['assets/products/tv03.jpg', '使用シーン'],
+          ['assets/products/tv04.jpg', 'サイズ・仕様の紹介'],
+          ['assets/products/tv05.jpg', 'ページ全体・その他のカット']
+        ]
+      },
+      kids: {
+        title: 'キッズデスク＆チェアセット',
+        description: '子どもが使う場面を想像しやすいよう、商品単体の見せ方に加えて使用シーンも取り入れた商品ページ。サイズ感や使いやすさが伝わる見せ方を工夫します。',
+        point: '子どものいる暮らしをイメージできる写真と、商品特徴を理解しやすい情報整理。',
+        url: 'https://www.shozaioh.com/product_908608.html',
+        images: [
+          ['assets/products/kids01.jpg', 'メインビジュアル'],
+          ['assets/products/kids02.jpg', '使用シーン'],
+          ['assets/products/kids03.jpg', 'デザイン・特徴の紹介'],
+          ['assets/products/kids04.jpg', 'サイズ・仕様の紹介'],
+          ['assets/products/kids05.jpg', 'ページ全体・その他のカット']
+        ]
+      },
+      cupboard: {
+        title: 'ヴィンテージ食器棚',
+        description: '限られたスペースにも取り入れやすい商品の魅力が伝わるよう、インテリアとのなじみやサイズ感を意識した商品ページ。写真と説明を通して、暮らしに置いたときのイメージを届けます。',
+        point: 'インテリアになじむ雰囲気づくりと、サイズ感・使用イメージの伝わりやすさ。',
+        url: '#',
+        images: [
+          ['assets/products/cupboard01.jpg', 'メインビジュアル'],
+          ['assets/products/cupboard02.jpg', '木目・素材感の紹介'],
+          ['assets/products/cupboard03.jpg', '収納イメージ'],
+          ['assets/products/cupboard04.jpg', '使用シーン'],
+          ['assets/products/cupboard05.jpg', 'ページ全体・その他のカット']
+        ]
+      },
+      sofa: {
+        title: '大人かわいいソファ',
+        description: '商品の特徴や魅力が伝わるように構成した商品ページです。ターゲットに合わせたビジュアルと分かりやすい情報整理を意識しています。',
+        point: '商品の強みを整理し、使用シーンがイメージしやすい写真・説明を組み合わせる。',
+        url: '#',
+        images: [
+          ['assets/products/sofa01.jpg', 'メインビジュアル'],
+          ['assets/products/sofa02.jpg', 'デザイン・特徴の紹介'],
+          ['assets/products/sofa03.jpg', '使用シーン'],
+          ['assets/products/sofa04.jpg', 'サイズ・仕様の紹介'],
+          ['assets/products/sofa05.jpg', 'ページ全体・その他のカット']
+        ]
+      },
+      box: {
+        title: '宅配ボックス',
+        description: '商品の特徴や魅力が伝わるように構成した商品ページです。ターゲットに合わせたビジュアルと分かりやすい情報整理を意識しています。',
+        point: '商品の強みを整理し、使用シーンがイメージしやすい写真・説明を組み合わせる。',
+        url: '#',
+        images: [
+          ['assets/products/box01.jpg', 'メインビジュアル'],
+          ['assets/products/box02.jpg', 'デザイン・特徴の紹介'],
+          ['assets/products/box03.jpg', '使用シーン'],
+          ['assets/products/box04.jpg', 'サイズ・仕様の紹介'],
+          ['assets/products/box05.jpg', 'ページ全体・その他のカット']
+        ]
+      },
+      fresh: {
+        title: 'さわやかな食器棚',
+        description: '商品の特徴や魅力が伝わるように構成した商品ページです。ターゲットに合わせたビジュアルと分かりやすい情報整理を意識しています。',
+        point: '商品の強みを整理し、使用シーンがイメージしやすい写真・説明を組み合わせる。',
+        url: '#',
+        images: [
+          ['assets/products/fresh01.jpg', 'メインビジュアル'],
+          ['assets/products/fresh02.jpg', 'デザイン・特徴の紹介'],
+          ['assets/products/fresh03.jpg', '使用シーン'],
+          ['assets/products/fresh04.jpg', 'サイズ・仕様の紹介'],
+          ['assets/products/fresh05.jpg', 'ページ全体・その他のカット']
+        ]
+      }
+    };
+    let activeProduct = null;
+    let activeSlide = 0;
+    function openProductDetail(key) {
+      activeProduct = productDetails[key];
+      if (!activeProduct) return;
+      activeSlide = 0;
+      document.getElementById('product-detail-title').textContent = activeProduct.title;
+      document.getElementById('product-detail-description').textContent = activeProduct.description;
+      document.getElementById('product-detail-point').textContent = activeProduct.point;
+      document.getElementById('product-detail-role').textContent = activeProduct.role || '担当範囲は実際の制作内容に合わせて調整';
+      document.getElementById('product-detail-link').href = activeProduct.url;
+      renderProductSlide();
+      const modal = document.getElementById('product-detail-modal');
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function renderProductSlide() {
+      if (!activeProduct) return;
+      const slide = activeProduct.images[activeSlide];
+      const image = document.getElementById('product-slide-image');
+      image.src = slide[0];
+      image.alt = activeProduct.title + ' ' + slide[1];
+      image.onerror = function() {
+        this.onerror = null;
+        this.alt = '画像を設定してください：' + slide[0];
+        this.src = 'assets/photos/photo0' + (activeSlide + 1) + '.jpg';
+      };
+      document.getElementById('product-slide-caption').textContent = slide[1];
+      document.getElementById('product-slide-count').textContent = (activeSlide + 1) + ' / ' + activeProduct.images.length;
+    }
+    function changeProductSlide(direction) {
+      if (!activeProduct) return;
+      activeSlide = (activeSlide + direction + activeProduct.images.length) % activeProduct.images.length;
+      renderProductSlide();
+    }
+    function closeProductDetail() {
+      const modal = document.getElementById('product-detail-modal');
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('product-detail-modal').addEventListener('click', function(event) {
+      if (event.target === this) closeProductDetail();
+    });
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') closeProductDetail();
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    function showLightbox(src, caption) {
+      lightboxImage.src = src;
+      lightboxImage.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImage.src = '';
+    }
+    document.querySelectorAll('.photo-placeholder').forEach((button) => {
+      button.addEventListener('click', () => {
+        const label = button.querySelector('.media-info b')?.textContent || button.dataset.placeholder;
+        alert('ここに実際の撮影写真を設定すると、クリックで拡大表示できます。\n画像フォルダ：assets/photos');
+      });
+    });
+    document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
